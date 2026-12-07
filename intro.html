@@ -352,6 +352,22 @@
   }
   .case-tier-card p { font-size: 0.86rem; color: var(--text-muted); }
 
+  /* 🇺🇸 全編英語コールアウト */
+  .english-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1.5px solid rgba(56, 189, 248, 0.48);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 22px;
+    font-size: 0.86rem;
+    color: #e0f2fe;
+    line-height: 1.55;
+  }
+  .english-notice strong { color: #fde047; }
+
   /* ⚙️ 機能カード */
   .feat-grid {
     display: grid;
@@ -513,13 +529,20 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="hero-eyebrow">🔍 Read the English. Catch the Killer.</div>
+        <div class="hero-eyebrow">🇺🇸 本編オール英語 × 🔍 英語DMチャット捜査バトル</div>
         <h1>英語チャットを読み解き、<br><span class="hl">犯人の嘘を見抜け！</span></h1>
         <p class="hero-desc">
-          英語DMチャット捜査 × 早解き推理バトル！
+          事件のDMチャットも証拠品も<strong>すべて英語</strong>で進む本格英語ミステリー！
           <strong>🌱中学英語30本＋📘高校標準30本＋🔥本格長編30本</strong>の<strong>全90事件</strong>を収録。
           AI探偵との早解き勝負や、6桁ルームコードで友達とのリアルタイム同時捜査バトル（Online VS）に挑もう！
         </p>
+        <div class="english-notice">
+          <span style="font-size:1.25rem; line-height:1;">📘</span>
+          <div>
+            <strong>※ このゲームの捜査本編はすべて英語（All in English）です！</strong><br>
+            分からない英文があっても「🪟 翻訳小窓（PiP）」でいつでも日本語訳を確認できるので、中学英語レベルから安心して遊べます。
+          </div>
+        </div>
         <div class="hero-actions">
           <a href="index.html" class="btn-primary">🔍 ミステリー・ロジカを起動 ➔</a>
           <a href="#cases" class="btn-secondary">📂 全90事件を見る</a>
@@ -539,10 +562,10 @@
           英語がそのまま事件の手がかりになる！<br>翻訳小窓の駆け引きが熱い新感覚ミステリー。
         </p>
         <div class="hero-mini-pills">
+          <span class="mini-pill">🇺🇸 全編英語</span>
           <span class="mini-pill">🆓 完全無料</span>
-          <span class="mini-pill">💬 英語DM捜査</span>
+          <span class="mini-pill">🪟 翻訳小窓あり</span>
           <span class="mini-pill">🌐 Online VS</span>
-          <span class="mini-pill">🔑 引き継ぎ対応</span>
         </div>
       </div>
     </div>
