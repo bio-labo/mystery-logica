@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ミステリー・ロジカ (MYSTERY LOGICA) 公式ポータル ｜ 英語DMチャット捜査 × 早解き推理バトル</title>
+<meta name="description" content="英語DMチャット捜査で容疑者の矛盾を見抜け！🌱中学英語30本＋📘高校標準30本＋🔥本格長編30本の全90事件を収録。AIライバル早解き対戦・6桁ルームの友達オンライン対戦・翻訳小窓の駆け引きが完全無料・登録不要で楽しめる！">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ミステリー・ロジカ (MYSTERY LOGICA) 公式紹介サイト">
+<meta property="og:description" content="Read the English. Catch the Killer. 全90事件収録の英語DMチャット捜査×早解き推理バトル！">
+<meta name="theme-color" content="#0b0f19">
+<link rel="icon" type="image/png" href="mystery-logica-icon-B-1024x1024.png">
+<link rel="apple-touch-icon" href="mystery-logica-icon-B-1024x1024.png">
+<style>
+  :root {
+    --bg-dark: #0b0f19;
+    --bg-card: rgba(19, 26, 42, 0.88);
+    --border-color: rgba(56, 189, 248, 0.28);
+    --cyan: #38bdf8;
+    --indigo: #818cf8;
+    --rose: #f43f5e;
+    --emerald: #34d399;
+    --gold: #fbbf24;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Meiryo", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+    position: relative;
+    background-image:
+      radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+      radial-gradient(circle at 82% 45%, rgba(244, 63, 94, 0.16) 0%, transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(129, 140, 248, 0.12) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 🌟 ナビバー */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(11, 15, 25, 0.9);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    gap: 10px;
+  }
+
+  .nav-left { display: flex; align-items: center; gap: 10px; }
+
+  .btn-back-portal {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #7dd3fc;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .btn-back-portal:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 900;
+    font-size: 1.05rem;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    box-shadow: 0 0 14px rgba(244, 63, 94, 0.45);
+    object-fit: cover;
+  }
+
+  .brand-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #f8fafc 0%, #38bdf8 55%, #fb7185 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .brand-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #e11d48, #4f46e5);
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  .btn-nav-play {
+    background: linear-gradient(135deg, #e11d48, #4f46e5);
+    color: #fff !important;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 900 !important;
+    box-shadow: 0 4px 14px rgba(244, 63, 94, 0.35);
+    text-decoration: none;
+  }
+
+  .mobile-quick-nav {
+    display: none;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 20px 10px;
+    border-top: 1px solid rgba(56, 189, 248, 0.14);
+    scrollbar-width: none;
+  }
+  .mobile-quick-nav::-webkit-scrollbar { display: none; }
+  .mobile-quick-nav a {
+    flex-shrink: 0;
+    background: rgba(19, 26, 42, 0.85);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  /* 🚀 ヒーロー */
+  .hero { padding: 56px 0 64px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(244, 63, 94, 0.15);
+    border: 1px solid rgba(251, 113, 133, 0.42);
+    color: #fda4af;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4.4vw, 3.25rem);
+    font-weight: 900;
+    line-height: 1.18;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 .hl {
+    background: linear-gradient(90deg, #38bdf8, #a5b4fc, #fb7185);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-desc {
+    font-size: 1.02rem;
+    color: var(--text-secondary);
+    margin-bottom: 26px;
+    max-width: 560px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #e11d48, #4f46e5);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1rem;
+    padding: 14px 28px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(225, 29, 72, 0.35);
+    transition: transform 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(19, 26, 42, 0.85);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.96rem;
+    padding: 14px 22px;
+    border-radius: 14px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    background: rgba(19, 26, 42, 0.82);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 14px 16px;
+  }
+  .stat-item strong { display: block; font-size: 1.25rem; font-weight: 900; color: var(--gold); }
+  .stat-item span { font-size: 0.72rem; color: var(--text-secondary); font-weight: 700; }
+
+  .hero-visual-card {
+    background: linear-gradient(145deg, rgba(27, 36, 56, 0.94), rgba(11, 15, 25, 0.96));
+    border: 1px solid rgba(244, 63, 94, 0.36);
+    border-radius: 26px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+  }
+
+  .hero-icon-big {
+    width: 148px;
+    height: 148px;
+    border-radius: 34px;
+    box-shadow: 0 14px 36px rgba(244, 63, 94, 0.32);
+    margin: 0 auto 18px;
+    display: block;
+  }
+
+  .hero-mini-pills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .mini-pill {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #bae6fd;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  /* 共通セクション */
+  .section-wrap { padding: 54px 0; }
+  .section-head { text-align: center; margin-bottom: 34px; }
+  .section-badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    color: var(--cyan);
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .section-title { font-size: clamp(1.5rem, 3.2vw, 2.2rem); font-weight: 900; margin-bottom: 10px; }
+  .section-desc { color: var(--text-secondary); font-size: 0.94rem; max-width: 680px; margin: 0 auto; }
+
+  /* 🔍 3難易度90事件 */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+    gap: 18px;
+  }
+  .case-tier-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    padding: 24px;
+  }
+  .case-tier-card h3 {
+    font-size: 1.15rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .count-pill {
+    font-size: 0.76rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.16);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+  }
+  .case-tier-card p { font-size: 0.86rem; color: var(--text-muted); }
+
+  /* ⚙️ 機能カード */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .feat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 20px;
+  }
+  .feat-card h4 { font-size: 1.02rem; font-weight: 900; margin-bottom: 6px; color: #7dd3fc; }
+  .feat-card p { font-size: 0.85rem; color: var(--text-secondary); }
+
+  /* ⚡ お試し英語推理クイズ */
+  .sample-question-box {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    padding: 24px;
+  }
+  .sample-q-badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    background: #e11d48;
+    color: #fff;
+  }
+  .dm-log {
+    background: #070b14;
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .dm-log strong { color: #38bdf8; }
+  .sample-q-text { font-size: 0.96rem; font-weight: 800; margin-bottom: 14px; }
+  .sample-choices { display: flex; flex-direction: column; gap: 8px; }
+  .sample-choice-btn {
+    text-align: left;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: var(--text-primary);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .sample-choice-btn:hover:not(:disabled) { border-color: var(--cyan); background: rgba(56, 189, 248, 0.18); }
+  .sample-choice-btn.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.22); }
+  .sample-choice-btn.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.22); }
+  .sample-feedback {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    display: none;
+  }
+  .sample-feedback.show { display: block; }
+  .sample-feedback.ok { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+  .sample-feedback.ng { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
+
+  /* ❓ FAQ */
+  .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 16px 20px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-a {
+    display: none;
+    padding: 0 20px 16px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* 🏁 下部CTA */
+  .cta-box {
+    background: linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(79, 70, 229, 0.24));
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    border-radius: 26px;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .cta-box h2 { font-size: 1.7rem; font-weight: 900; margin-bottom: 10px; }
+  .cta-box p { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 22px; }
+
+  .footer {
+    border-top: 1px solid var(--border-color);
+    padding: 28px 0 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+  .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin: 10px 0; }
+  .footer-links a { color: var(--text-secondary); text-decoration: none; font-weight: 700; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+    .mobile-quick-nav { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <div class="nav-left">
+      <a href="#" onclick="openLogicaPortal(); return false;" class="btn-back-portal">🏠 ポータルへ</a>
+      <a href="#" class="brand">
+        <img id="navMysteryIcon" class="brand-icon" src="mystery-logica-icon-B-1024x1024.png" onerror="this.onerror=null;this.src=createMysteryIconDataUrl();" alt="ミステリー・ロジカ">
+        <span class="brand-text">MYSTERY LOGICA <span class="brand-badge">Ver 1.0</span></span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#cases">全90事件</a></li>
+      <li><a href="#features">捜査＆対戦</a></li>
+      <li><a href="#quiz">お試し推理</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="index.html" class="btn-nav-play">🔍 捜査開始</a></li>
+    </ul>
+  </div>
+  <nav class="mobile-quick-nav" aria-label="クイックナビ">
+    <a href="#cases">🔍 全90事件</a>
+    <a href="#features">🌐 Online VS</a>
+    <a href="#quiz">⚡ お試し推理</a>
+    <a href="#faq">❓ FAQ</a>
+    <a href="index.html">🔍 プレイする</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 🚀 ヒーロー -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">🔍 Read the English. Catch the Killer.</div>
+        <h1>英語チャットを読み解き、<br><span class="hl">犯人の嘘を見抜け！</span></h1>
+        <p class="hero-desc">
+          英語DMチャット捜査 × 早解き推理バトル！
+          <strong>🌱中学英語30本＋📘高校標準30本＋🔥本格長編30本</strong>の<strong>全90事件</strong>を収録。
+          AI探偵との早解き勝負や、6桁ルームコードで友達とのリアルタイム同時捜査バトル（Online VS）に挑もう！
+        </p>
+        <div class="hero-actions">
+          <a href="index.html" class="btn-primary">🔍 ミステリー・ロジカを起動 ➔</a>
+          <a href="#cases" class="btn-secondary">📂 全90事件を見る</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><strong>90事件</strong><span>3難易度×各30本</span></div>
+          <div class="stat-item"><strong>VS AI</strong><span>早解きタイム勝負</span></div>
+          <div class="stat-item"><strong>Online</strong><span>6桁ルーム友達対戦</span></div>
+          <div class="stat-item"><strong>0円</strong><span>完全無料・登録不要</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual-card">
+        <img id="heroMysteryIcon" class="hero-icon-big" src="mystery-logica-icon-B-1024x1024.png" onerror="this.onerror=null;this.src=createMysteryIconDataUrl();" alt="ミステリー・ロジカ アイコン">
+        <h2 style="font-size:1.3rem; font-weight:900; color:#bae6fd;">MYSTERY LOGICA</h2>
+        <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:6px;">
+          英語がそのまま事件の手がかりになる！<br>翻訳小窓の駆け引きが熱い新感覚ミステリー。
+        </p>
+        <div class="hero-mini-pills">
+          <span class="mini-pill">🆓 完全無料</span>
+          <span class="mini-pill">💬 英語DM捜査</span>
+          <span class="mini-pill">🌐 Online VS</span>
+          <span class="mini-pill">🔑 引き継ぎ対応</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔍 全90事件ラインナップ -->
+  <section id="cases" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">90 MYSTERY CASES</span>
+      <h2 class="section-title">英語レベル別に挑める 全90事件・完全収録</h2>
+      <p class="section-desc">タイトル検索・未クリア絞り込み対応！自分の英語力に合わせて事件を選べます。</p>
+    </div>
+
+    <div class="cases-grid">
+      <div class="case-tier-card">
+        <h3><span>🌱 中学英語コース</span><span class="count-pill">全 30事件</span></h3>
+        <p>中学英語の基本表現・時制・疑問詞で解ける事件パック。英語リーディングが苦手でもテンポよく推理の楽しさを味わえます！</p>
+      </div>
+
+      <div class="case-tier-card">
+        <h3><span>📘 高校標準コース</span><span class="count-pill">全 30事件</span></h3>
+        <p>高校英文法・仮定法・関係詞・長文読解の力が試される本格謎解き。共通テストや入試英語の実践トレーニングにもぴったり！</p>
+      </div>
+
+      <div class="case-tier-card">
+        <h3><span>🔥 本格長編コース</span><span class="count-pill">全 30事件</span></h3>
+        <p>複数の部屋・証言・証拠品が絡み合う重厚ミステリー！第90問記念『Murder at Logica Manor』まで大ボリュームの難事件に挑戦。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⚙️ 捜査＆対戦機能 -->
+  <section id="features" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">INVESTIGATION &amp; BATTLE</span>
+      <h2 class="section-title">推理と英語が熱くなる 4つのシステム</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card"><h4>💬 英語DMチャット捜査</h4><p>各ルームや容疑者にチャットで質問し、アリバイや時刻の矛盾、隠された証拠（Evidence）を引き出します。</p></div>
+      <div class="feat-card"><h4>🪟 翻訳小窓（PiP）の駆け引き</h4><p>難しい英文は翻訳小窓で確認OK！ただし翻訳を使うとタイムや評価に影響するため「自力で読むか・頼るか」の判断が熱い！</p></div>
+      <div class="feat-card"><h4>🤖 VS AI ＆ 🌐 Online VS</h4><p>AI探偵との早解きタイム競争に加え、6桁ルームコードを使った友達とのリアルタイム同時捜査バトルに対応。</p></div>
+      <div class="feat-card"><h4>🔑 引き継ぎコード＆PWA</h4><p>`ML1-...` の引き継ぎコードでクリア記録を保存・統合復元可能。ホーム画面に追加してアプリのように遊べます。</p></div>
+    </div>
+  </section>
+
+  <!-- ⚡ お試し英語推理クイズ -->
+  <section id="quiz" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">TRY MINI MYSTERY</span>
+      <h2 class="section-title">英語の矛盾を見抜く ミニ推理に挑戦！</h2>
+    </div>
+    <div class="sample-question-box">
+      <span class="sample-q-badge">MINI CASE</span>
+      <div class="dm-log">
+        <strong>[Police Memo]</strong> The diamond was stolen at <strong>11:30 PM</strong>. The lobby camera broke at 11:00 PM.<br>
+        <strong>[Suspect Ken]</strong> "I wasn't in the lobby at 11:30 PM. Look! I took a photo of the working clock in the lobby at 11:25 PM, and you can see my watch says 11:25!"<br>
+        <strong>[Suspect Mia]</strong> "I was sleeping in my room from 10:30 PM until morning."
+      </div>
+      <div class="sample-q-text">Q. 証言の英語からわかる、嘘をついている犯人はどっち？</div>
+      <div class="sample-choices">
+        <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, true, '正解！Kenは「11:25にロビーで写真を撮った」と言っていますが、防犯カメラが壊れた（停電等）時間帯や「ロビーにいなかった」という主張と矛盾するアリバイ工作です！')">Ken（ケン）の証言が怪しい！</button>
+        <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, false, 'Miaの証言（10:30から朝まで部屋で寝ていた）には今のところ矛盾がありません。Kenの発言をよく読んでみよう！')">Mia（ミア）の証言が怪しい！</button>
+      </div>
+      <div class="sample-feedback"></div>
+    </div>
+  </section>
+
+  <!-- ❓ FAQ -->
+  <section id="faq" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">FAQ</span>
+      <h2 class="section-title">よくある質問</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Q. 英語が苦手でも楽しめますか？</span><span>＋</span></div>
+        <div class="faq-a">A. はい！「🌱 中学英語」コースから始められるうえ、分からない英文はゲーム内の翻訳小窓（PiP）ですぐ確認できます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Q. 友達とオンラインで対戦するにはどうすればいいですか？</span><span>＋</span></div>
+        <div class="faq-a">A. 「Online VS（友達と対戦）」を選んでルームを作成し、発行された6桁のルームコードを友達に教えるだけで同時スタートできます。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🏁 CTA -->
+  <section class="container section-wrap">
+    <div class="cta-box">
+      <h2>全90事件の真相を、あなたの英語力で暴き出せ！</h2>
+      <p>完全無料・登録不要・インストール不要。ブラウザから今すぐ捜査を始められます。</p>
+      <a href="index.html" class="btn-primary">🔍 ミステリー・ロジカをプレイする ➔</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="font-weight:900; color:#f8fafc;">MYSTERY LOGICA ｜ ミステリー・ロジカ</div>
+    <div class="footer-links">
+      <a href="#" onclick="openLogicaPortal(); return false;">🏠 ロジカ・ポータルへ戻る</a>
+      <a href="#cases">全90事件</a>
+      <a href="#features">捜査＆対戦</a>
+      <a href="index.html">ゲームを起動</a>
+    </div>
+    <div>&copy; 2026 LOGICA Project. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+/* 🔍 ミステリー・ロジカ 公式アイコン生成（icon.html 案Bフォールバック） */
+function createMysteryIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(R, 0); ctx.lineTo(W - R, 0); ctx.quadraticCurveTo(W, 0, W, R);
+  ctx.lineTo(W, H - R); ctx.quadraticCurveTo(W, H, W - R, H);
+  ctx.lineTo(R, H); ctx.quadraticCurveTo(0, H, 0, H - R);
+  ctx.lineTo(0, R); ctx.quadraticCurveTo(0, 0, R, 0);
+  ctx.closePath(); ctx.clip();
+
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0.0, '#0b0f19'); bgGrad.addColorStop(0.5, '#1e1b4b'); bgGrad.addColorStop(1.0, '#1e293b');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+  // ハット
+  ctx.save();
+  ctx.translate(455, 395); ctx.rotate(-8 * Math.PI / 180);
+  ctx.beginPath(); ctx.moveTo(-165, 25); ctx.lineTo(-125, -145);
+  ctx.quadraticCurveTo(0, -185, 125, -145); ctx.lineTo(165, 25); ctx.closePath();
+  ctx.fillStyle = '#1e293b'; ctx.fill();
+  ctx.fillStyle = '#e11d48'; ctx.fillRect(-155, -24, 310, 44);
+  ctx.beginPath(); ctx.ellipse(0, 28, 260, 56, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#334155'; ctx.fill();
+  ctx.restore();
+
+  // 虫眼鏡
+  ctx.save();
+  ctx.translate(610, 565);
+  ctx.beginPath(); ctx.moveTo(110, 110); ctx.lineTo(230, 230);
+  ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 44; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 155, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(56, 189, 248, 0.24)'; ctx.fill();
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 28; ctx.stroke();
+  ctx.fillStyle = '#fbbf24'; ctx.font = '900 170px sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 0, 10);
+  ctx.restore();
+
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
+function answerSampleQuiz(btn, isCorrect, explanation) {
+  const box = btn.closest('.sample-question-box');
+  if (!box) return;
+  box.querySelectorAll('.sample-choice-btn').forEach(b => { b.disabled = true; });
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  const fb = box.querySelector('.sample-feedback');
+  if (fb) {
+    fb.className = 'sample-feedback show ' + (isCorrect ? 'ok' : 'ng');
+    fb.textContent = `${isCorrect ? '⭕ ' : '❌ '}${explanation}`;
+  }
+}
+
+function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+
+function openLogicaPortal() {
+  const isLocal = window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  window.location.href = isLocal ? '../ロジカ・ポータル/index.html' : 'https://bio-labo.github.io/';
+}
+</script>
+</body>
+</html>
