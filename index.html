@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- セキュリティ：外部通信・インラインスクリプトをすべて遮断（ローカル/GitHub Pages・Firebase Online VS対応） -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: https://www.gstatic.com; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src https://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>MYSTERY LOGICA | ミステリー・ロジカ</title>
+  <link rel="icon" type="image/png" href="mystery-logica-icon-B-1024x1024.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="mystery-logica-icon-B-1024x1024.png">
+  <link rel="apple-touch-icon-precomposed" href="mystery-logica-icon-B-1024x1024.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ミステリー・ロジカ">
+  <meta name="theme-color" content="#0b0f19">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== 1. タイトル画面 ==================== -->
+    <section id="screen-title" class="screen active">
+      <div class="title-bg-grid" aria-hidden="true"></div>
+      <div class="title-container">
+        <header class="title-header">
+          <div class="brand-badge">LOGICA SERIES // ENGLISH MYSTERY</div>
+          <div class="app-icon-wrap" aria-hidden="true">
+            <img src="mystery-logica-icon-B-1024x1024.png" alt="ミステリー・ロジカ アイコン" class="app-logo-img">
+          </div>
+          <h1 class="game-title">
+            <span class="title-en">MYSTERY LOGICA</span>
+            <span class="title-ja">ミステリー・ロジカ</span>
+          </h1>
+          <p class="title-catch">Read the English. Catch the Killer.<br>英語DMチャット捜査 × 早解き推理バトル</p>
+        </header>
+
+        <!-- モード選択 -->
+        <div class="mode-section">
+          <h2 class="section-label">GAME MODE</h2>
+          <div class="mode-grid">
+            <button id="btn-mode-ai" class="mode-card selected" type="button">
+              <div class="mode-icon">🤖</div>
+              <div class="mode-info">
+                <div class="mode-name">VS AI Rival（早解き対戦）</div>
+                <div class="mode-desc">AI探偵とクリアタイム＆翻訳使用回数を競う</div>
+              </div>
+              <span class="mode-badge">PLAYABLE</span>
+            </button>
+
+            <button id="btn-mode-online" class="mode-card" type="button">
+              <div class="mode-icon">🌐</div>
+              <div class="mode-info">
+                <div class="mode-name">Online VS（友達と対戦）</div>
+                <div class="mode-desc">ルームコードで友達と同時捜査バトル</div>
+              </div>
+              <span class="mode-badge">PLAYABLE</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 事件選択 -->
+        <div class="case-section">
+          <div class="section-header-row">
+            <h2 class="section-label">SELECT CASE</h2>
+            <span id="case-count-badge" class="count-pill">90 CASES</span>
+          </div>
+          <div id="case-filter-tabs" class="case-filter-tabs" role="tablist" aria-label="難易度フィルター">
+            <button type="button" class="filter-tab active" data-filter="all">すべて</button>
+            <button type="button" class="filter-tab" data-filter="junior">🌱 中学英語</button>
+            <button type="button" class="filter-tab" data-filter="high">📘 高校標準</button>
+            <button type="button" class="filter-tab" data-filter="hard">🔥 本格長編</button>
+          </div>
+          <div class="case-search-row">
+            <input id="case-search-input" class="case-search-input" type="search" placeholder="🔍 タイトル・番号で検索 (例: CASE #10, Library)" aria-label="事件を検索">
+            <label class="unsolved-toggle">
+              <input id="chk-unsolved-only" type="checkbox">
+              <span>未クリアのみ</span>
+            </label>
+          </div>
+          <div id="case-list" class="case-list">
+            <!-- JS (cases/*.js) から動的に生成 -->
+          </div>
+        </div>
+
+        <!-- アクションボタン -->
+        <div class="title-actions">
+          <button id="btn-start-game" class="btn-primary btn-lg" type="button">
+            <span>🔍 START INVESTIGATION</span>
+          </button>
+          <button id="btn-how-to-play" class="btn-secondary" type="button">
+            <span>📖 遊び方・ルール（翻訳小窓の駆け引き）</span>
+          </button>
+          <button id="btn-transfer-code" class="btn-secondary" type="button">
+            <span>🔑 引き継ぎコード（データ保存・復元）</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. LINE風DM捜査画面 ==================== -->
+    <section id="screen-game" class="screen">
+      <!-- 最上部：AIライバル＆タイマーHUD -->
+      <header class="game-hud">
+        <div class="hud-left">
+          <button id="btn-quit-game" class="btn-icon" type="button" title="タイトルへ戻る" aria-label="タイトルへ戻る">✕</button>
+          <div class="case-mini-title" id="hud-case-title">Case #01</div>
+        </div>
+
+        <div class="hud-center">
+          <div class="stat-box player-stat">
+            <span class="stat-label">YOU</span>
+            <span id="hud-player-time" class="stat-value">00:00</span>
+            <span id="hud-player-trans" class="stat-sub">🌐 0</span>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="stat-box ai-stat">
+            <div class="ai-head-row">
+              <span class="stat-label" id="hud-ai-name">AI NOVA</span>
+              <span id="hud-ai-trans" class="stat-sub">🌐 0</span>
+            </div>
+            <div class="ai-progress-row">
+              <div class="ai-progress-bar">
+                <div id="hud-ai-progress-fill" class="ai-progress-fill"></div>
+              </div>
+              <span id="hud-ai-chapter" class="ai-chapter-text">Ch.1</span>
+            </div>
+            <div id="hud-ai-status" class="ai-status-text">Analyzing files...</div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-open-hint" class="btn-hud btn-hint" type="button" title="ヒントを見る（1ゲーム3回まで）">
+            <span>💡</span>
+            <span class="btn-hud-label">ヒント</span>
+            <span id="hint-count-badge" class="badge-count badge-amber">3</span>
+          </button>
+          <button id="btn-open-evidence" class="btn-hud" type="button">
+            <span>🗂️</span>
+            <span class="btn-hud-label">証拠</span>
+            <span id="evidence-count-badge" class="badge-count">0</span>
+          </button>
+          <button id="btn-open-accuse" class="btn-hud btn-accuse" type="button">
+            <span>⚖️</span>
+            <span class="btn-hud-label">推理提出</span>
+          </button>
+          <button id="btn-give-up" class="btn-hud btn-giveup" type="button" title="ギブアップして詳しい解説を見る">
+            <span>🏳️</span>
+            <span class="btn-hud-label">降参</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- メインワークスペース：トーク一覧 + チャット画面 -->
+      <div class="game-main">
+        <!-- 左/上：トークルーム一覧（LINE風） -->
+        <aside class="chat-rooms-panel" aria-label="トークルーム一覧">
+          <div class="rooms-header">
+            <span>CHATS</span>
+            <span class="rooms-hint">English Only</span>
+          </div>
+          <div id="room-list" class="room-list">
+            <!-- JSで生成 -->
+          </div>
+        </aside>
+
+        <!-- 右/下：アクティブチャット画面 -->
+        <main class="chat-area">
+          <div class="chat-header">
+            <div class="chat-partner-info">
+              <div id="chat-partner-avatar" class="avatar-circle">👮</div>
+              <div>
+                <div id="chat-partner-name" class="partner-name">Det. Miller</div>
+                <div id="chat-partner-role" class="partner-role">Police HQ • Online</div>
+              </div>
+            </div>
+            <div id="chat-chapter-pill" class="chapter-pill">Investigation</div>
+          </div>
+
+          <div id="chat-messages" class="chat-messages" role="log" aria-live="polite">
+            <!-- メッセージバブルがここに追加される -->
+          </div>
+
+          <!-- 英語選択肢エリア -->
+          <div id="chat-choices-area" class="chat-choices-area">
+            <div id="chat-choices-prompt" class="choices-prompt">Select your response:</div>
+            <div id="chat-choices-list" class="choices-list">
+              <!-- 選択肢ボタン -->
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- ==================== 3. YouTube PiP風 翻訳小窓 ==================== -->
+      <div id="pip-translator" class="pip-window pip-collapsed" role="dialog" aria-label="翻訳小窓">
+        <div id="pip-drag-handle" class="pip-header">
+          <div class="pip-title-group">
+            <span class="pip-icon">🌐</span>
+            <span class="pip-title">JP Translator</span>
+            <span id="pip-penalty-hint" class="pip-penalty-tag">+15s / open</span>
+          </div>
+          <div class="pip-controls">
+            <button id="btn-pip-toggle" class="btn-pip-toggle" type="button">大きくする</button>
+          </div>
+        </div>
+        <div id="pip-body" class="pip-body">
+          <div class="pip-room-label">
+            連動中：<span id="pip-active-room-name">-</span>
+          </div>
+          <div id="pip-translations-list" class="pip-translations-list">
+            <p class="pip-empty">メッセージを受信するとここに日本語訳が表示されます。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ペナルティ通知トースト -->
+      <div id="toast-container" class="toast-container" aria-live="assertive"></div>
+    </section>
+
+    <!-- ==================== 4. リザルト画面 ==================== -->
+    <section id="screen-result" class="screen">
+      <div class="result-card">
+        <div id="result-banner" class="result-banner win">YOU WIN!</div>
+        <h2 id="result-case-title" class="result-case-title">Case #01: Murder in the Chemistry Lab</h2>
+        <p id="result-subtitle" class="result-subtitle">You caught the real culprit faster than the AI!</p>
+
+        <div class="result-compare-grid">
+          <div class="compare-col player-col">
+            <div class="col-title">🕵️ YOU</div>
+            <div class="metric-row"><span>クリアタイム</span><strong id="res-player-time">00:00</strong></div>
+            <div class="metric-row"><span>内ペナルティ</span><strong id="res-player-penalty">+0s</strong></div>
+            <div class="metric-row"><span>翻訳使用回数</span><strong id="res-player-trans">0回</strong></div>
+          </div>
+          <div class="compare-col ai-col">
+            <div class="col-title" id="res-ai-name">🤖 AI NOVA</div>
+            <div class="metric-row"><span>クリアタイム</span><strong id="res-ai-time">00:00</strong></div>
+            <div class="metric-row"><span>進行状況</span><strong id="res-ai-status">Finished</strong></div>
+            <div class="metric-row"><span>翻訳使用回数</span><strong id="res-ai-trans">0回</strong></div>
+          </div>
+        </div>
+
+        <div class="result-truth-box">
+          <h3>🔎 事件の真相＆詳しい解説（Case Solution）</h3>
+          <div id="res-truth-text" class="truth-detail-body"></div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-result-retry" class="btn-secondary" type="button">🔄 同じ事件をやり直す</button>
+          <button id="btn-result-title" class="btn-primary" type="button">🏠 タイトルへ戻る</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== モーダル：証拠メモ ==================== -->
+  <div id="modal-evidence" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🗂️ Evidence Memo（証拠メモ）</h3>
+        <button class="btn-close-modal" data-close="modal-evidence" type="button">✕</button>
+      </div>
+      <div id="evidence-list" class="evidence-list">
+        <!-- JSで生成 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル：推理提出 ==================== -->
+  <div id="modal-accuse" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚖️ Submit Deduction（推理提出）</h3>
+        <button class="btn-close-modal" data-close="modal-accuse" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="accuse-warning">⚠️ 誤った犯人または証拠を提出すると <strong>+30秒のタイムペナルティ</strong> が加算されます。</p>
+        <div class="form-group">
+          <label for="accuse-suspect">1. 真犯人を選択（Who is the killer?）</label>
+          <select id="accuse-suspect" class="form-select"></select>
+        </div>
+        <div class="form-group">
+          <label for="accuse-evidence">2. 決定的な証拠を選択（Decisive Evidence）</label>
+          <select id="accuse-evidence" class="form-select"></select>
+        </div>
+        <div id="accuse-error-msg" class="accuse-error" hidden></div>
+        <button id="btn-submit-accuse" class="btn-primary btn-full" type="button">🚨 犯人を指名する（ACCUSE）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル：遊び方 / Coming Soon ==================== -->
+  <div id="modal-info" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-info-title">📖 遊び方・ルール</h3>
+        <button class="btn-close-modal" data-close="modal-info" type="button">✕</button>
+      </div>
+      <div id="modal-info-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル：引き継ぎコード ==================== -->
+  <div id="modal-transfer" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🔑 引き継ぎコード（セーブデータ管理）</h3>
+        <button class="btn-close-modal" data-close="modal-transfer" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="transfer-summary" class="modal-note"></p>
+        <div class="transfer-section">
+          <div class="transfer-label">📤 1. 現在の記録を書き出す（バックアップ）</div>
+          <textarea id="transfer-export-text" class="transfer-textarea" readonly rows="3" aria-label="書き出し用引き継ぎコード"></textarea>
+          <button id="btn-transfer-copy" class="btn-secondary btn-full" type="button">📋 引き継ぎコードをコピー</button>
+        </div>
+        <div class="transfer-divider"></div>
+        <div class="transfer-section">
+          <div class="transfer-label">📥 2. 引き継ぎコードを読み込む（復元・統合）</div>
+          <textarea id="transfer-import-text" class="transfer-textarea" rows="3" placeholder="ここに ML1-... から始まる引き継ぎコードを貼り付けてください" aria-label="読み込み用引き継ぎコード"></textarea>
+          <div id="transfer-feedback" class="accuse-error" hidden></div>
+          <button id="btn-transfer-import" class="btn-primary btn-full" type="button">🔄 コードから記録を復元する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル：Online VS ロビー ==================== -->
+  <div id="modal-online" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🌐 Online VS（友達と対戦）</h3>
+        <button id="btn-close-online" class="btn-close-modal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="online-setup-view" class="online-view">
+          <div class="form-group">
+            <label for="online-player-name">あなたの探偵名（1〜12文字）</label>
+            <input id="online-player-name" class="case-search-input" type="text" maxlength="12" placeholder="Detective">
+          </div>
+          <div class="transfer-section">
+            <div class="transfer-label">🏠 1. 新しい対戦ルームを作る（ホスト）</div>
+            <p id="online-selected-case" class="modal-note"></p>
+            <button id="btn-online-create" class="btn-primary btn-full" type="button">🔑 この事件でルームを作成</button>
+          </div>
+          <div class="transfer-divider"></div>
+          <div class="transfer-section">
+            <div class="transfer-label">🚪 2. 友達のルームに参加する（ゲスト）</div>
+            <input id="online-join-code" class="case-search-input online-code-input" type="text" maxlength="6" placeholder="6桁のルームコード (例: AB34CD)" aria-label="6桁のルームコード">
+            <button id="btn-online-join" class="btn-secondary btn-full" type="button">🚀 ルームに参加する</button>
+          </div>
+        </div>
+
+        <div id="online-lobby-view" class="online-view" hidden>
+          <div class="online-room-box">
+            <div class="online-room-label">ROOM CODE</div>
+            <div id="online-room-code-display" class="online-room-code">------</div>
+            <button id="btn-online-copy-code" class="btn-secondary" type="button">📋 コードをコピー</button>
+          </div>
+          <p id="online-lobby-case" class="modal-note"></p>
+          <div class="online-players-box">
+            <div class="online-player-row"><span>🏠 ホスト</span><strong id="online-host-status">待機中...</strong></div>
+            <div class="online-player-row"><span>👤 ゲスト</span><strong id="online-guest-status">参加待ち...</strong></div>
+          </div>
+          <button id="btn-online-start" class="btn-primary btn-full" type="button" hidden disabled>🚀 対戦スタート！</button>
+          <p id="online-guest-wait-msg" class="choices-empty" hidden>ホストが「対戦スタート！」を押すのを待っています...</p>
+          <button id="btn-online-leave" class="btn-secondary btn-full" type="button">✕ ルームを退出する</button>
+        </div>
+
+        <div id="online-error-msg" class="accuse-error" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Compat版：ローカルfile:// & GitHub Pages両対応) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+  <!-- 事件データ（10事件パック方式で各30・計90事件まで拡張可能） -->
+  <script src="cases/case0.js"></script>
+  <script src="cases/case1.js"></script>
+  <script src="cases/case2.js"></script>
+  <script src="cases/case3.js"></script>
+  <script src="cases/case4.js"></script>
+  <script src="cases/case5.js"></script>
+  <script src="cases/case6.js"></script>
+  <script src="cases/case7.js"></script>
+  <script src="cases/case8.js"></script>
+  <script src="cases/case9.js"></script>
+  <script src="cases/pack_junior_1.js"></script>
+  <script src="cases/pack_junior_2.js"></script>
+  <script src="cases/pack_junior_3.js"></script>
+  <script src="cases/pack_high_1.js"></script>
+  <script src="cases/pack_high_2.js"></script>
+  <script src="cases/pack_high_3.js"></script>
+  <script src="cases/pack_hard_1.js"></script>
+  <script src="cases/pack_hard_2.js"></script>
+  <script src="cases/pack_hard_3.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
