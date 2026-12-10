@@ -548,10 +548,11 @@
       );
     });
 
-    // 引き継ぎコードモーダル
+    // 引き継ぎコードモーダル & アプリ再読み込み
     $('btn-transfer-code').addEventListener('click', openTransferModal);
     $('btn-transfer-copy').addEventListener('click', copyTransferCode);
     $('btn-transfer-import').addEventListener('click', importTransferCode);
+    $('btn-reload-app').addEventListener('click', reloadApp);
 
     // ゲーム開始
     $('btn-start-game').addEventListener('click', startSelectedCase);
@@ -622,6 +623,15 @@
   function switchScreen(screenId) {
     document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
     $(screenId).classList.add('active');
+  }
+
+  function reloadApp() {
+    const btn = $('btn-reload-app');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '🔄 最新版を読み込み中...';
+    }
+    window.location.reload();
   }
 
   // =========================================================
